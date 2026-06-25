@@ -1,0 +1,195 @@
+/* Supported protocols section */
+
+.protocols-section {
+  position: relative;
+  z-index: 5;
+  padding: 100px 48px 120px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.protocols-section--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.protocols-title {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin: 0 0 20px;
+}
+
+.protocols-desc {
+  font-size: 15px;
+  line-height: 1.75;
+  color: #9ca3af;
+  max-width: 680px;
+  margin: 0 auto 48px;
+}
+
+.protocols-container {
+  position: relative;
+  max-width: 1000px;
+  margin: 0 auto;
+  background: rgba(30, 30, 30, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 20px;
+  padding: 28px 20px 28px 28px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+}
+
+.protocols-scroll {
+  max-height: 220px;
+  overflow: hidden;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
+}
+
+.protocols-scroll--auto .protocols-grid {
+  animation: protocols-scroll 30s linear infinite;
+}
+
+.protocols-scroll--auto:hover .protocols-grid {
+  animation-play-state: paused;
+}
+
+@keyframes protocols-scroll {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+.protocols-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 16px;
+  padding-right: 12px;
+}
+
+.protocol-icon {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.6);
+}
+
+.protocols-section--visible .protocol-icon {
+  animation: protocol-pop 0.5s ease forwards;
+  animation-delay: var(--icon-delay);
+}
+
+@keyframes protocol-pop {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.protocol-icon-inner {
+  width: 100%;
+  height: 100%;
+  max-width: 56px;
+  max-height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--protocol-color);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.protocol-icon:hover .protocol-icon-inner {
+  transform: scale(1.15);
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.35),
+    0 0 20px color-mix(in srgb, var(--protocol-color) 50%, transparent);
+}
+
+.protocols-scrollbar {
+  position: absolute;
+  top: 28px;
+  right: 8px;
+  bottom: 28px;
+  width: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.protocols-scrollbar-thumb {
+  width: 100%;
+  height: 30%;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 4px;
+  animation: scrollbar-move 30s linear infinite;
+}
+
+.protocols-scroll--auto:hover ~ .protocols-scrollbar .protocols-scrollbar-thumb {
+  animation-play-state: paused;
+}
+
+@keyframes scrollbar-move {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(233%);
+  }
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .protocols-section {
+    padding: 60px 24px 80px;
+  }
+
+  .protocols-grid {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+  }
+
+  .protocols-scroll {
+    max-height: 200px;
+  }
+}
+
+@media (max-width: 600px) {
+  .protocols-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .protocol-icon-inner {
+    font-size: 8px;
+  }
+}

@@ -1,0 +1,367 @@
+/* Features showcase — Mirai Engine & Feeless Trading */
+
+.features-showcase {
+  position: relative;
+  z-index: 5;
+  padding: 80px 48px 120px;
+  display: flex;
+  flex-direction: column;
+  gap: 120px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.feature-block {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.feature-block--reversed .feature-block-text {
+  order: 2;
+}
+
+.feature-block--reversed .feature-block-graphic {
+  order: 1;
+}
+
+.feature-block-text {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.feature-block--reversed .feature-block-text {
+  transform: translateX(40px);
+}
+
+.feature-block--visible .feature-block-text {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.feature-block-graphic {
+  opacity: 0;
+  transform: translateX(40px);
+  transition: opacity 0.7s ease 0.15s, transform 0.7s ease 0.15s;
+}
+
+.feature-block--reversed .feature-block-graphic {
+  transform: translateX(-40px);
+}
+
+.feature-block--visible .feature-block-graphic {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.feature-block-title {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 2.8vw, 36px);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin: 0 0 20px;
+  line-height: 1.15;
+}
+
+.feature-block-desc {
+  font-size: 15px;
+  line-height: 1.75;
+  color: #9ca3af;
+  margin: 0 0 28px;
+  max-width: 440px;
+}
+
+.btn-gradient {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 28px;
+  background: linear-gradient(135deg, #00d4aa 0%, #00b894 50%, #00cec9 100%);
+  border: none;
+  border-radius: 8px;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.btn-gradient:hover {
+  transform: scale(1.04);
+  box-shadow: 0 8px 28px rgba(0, 212, 170, 0.35);
+  filter: brightness(1.08);
+}
+
+/* Liquidity engine graphic */
+.engine-graphic {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  height: 300px;
+  margin: 0 auto;
+}
+
+.engine-frame {
+  position: absolute;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  pointer-events: none;
+}
+
+.engine-frame--outer {
+  inset: 0;
+}
+
+.engine-frame--inner {
+  inset: 20px;
+  opacity: 0.6;
+}
+
+.engine-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.engine-line {
+  stroke: rgba(255, 255, 255, 0.12);
+  stroke-width: 1;
+  stroke-dasharray: 120;
+  stroke-dashoffset: 120;
+}
+
+.engine-graphic--animated .engine-line {
+  animation: draw-line 0.8s ease forwards;
+  animation-delay: var(--line-delay);
+}
+
+@keyframes draw-line {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.engine-hub {
+  position: absolute;
+  top: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+}
+
+.engine-hub-icon {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #00d4aa 0%, #ff3366 100%);
+  border-radius: 14px;
+  box-shadow: 0 8px 32px rgba(0, 212, 170, 0.25);
+  animation: hub-float 4s ease-in-out infinite;
+}
+
+.engine-graphic--animated .engine-hub-icon {
+  animation: hub-float 4s ease-in-out infinite, hub-pulse 3s ease-in-out infinite;
+}
+
+@keyframes hub-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes hub-pulse {
+  0%,
+  100% {
+    box-shadow: 0 8px 32px rgba(0, 212, 170, 0.25);
+  }
+  50% {
+    box-shadow: 0 8px 48px rgba(0, 212, 170, 0.45);
+  }
+}
+
+.engine-hub-icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.engine-nodes {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  width: calc(100% - 48px);
+  max-width: 280px;
+}
+
+.engine-node {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #1a1a1a;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  color: #9ca3af;
+  justify-self: center;
+  opacity: 0;
+  transform: scale(0.8);
+}
+
+.engine-graphic--animated .engine-node {
+  animation: node-pop 0.5s ease forwards;
+  animation-delay: var(--node-delay);
+}
+
+@keyframes node-pop {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.engine-node svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Wallet rebate graphic */
+.wallet-graphic {
+  position: relative;
+  width: 280px;
+  height: 280px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wallet-ring {
+  position: absolute;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 50%;
+  width: calc(60px + var(--ring-index) * 50px);
+  height: calc(60px + var(--ring-index) * 50px);
+  opacity: 0;
+}
+
+.wallet-graphic--animated .wallet-ring {
+  animation: ripple 3s ease-out infinite;
+  animation-delay: calc(var(--ring-index) * 0.6s);
+}
+
+@keyframes ripple {
+  0% {
+    opacity: 0.6;
+    transform: scale(0.85);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.15);
+  }
+}
+
+.wallet-eth {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 700;
+  color: #627eea;
+  opacity: 0;
+}
+
+.wallet-graphic--animated .wallet-eth {
+  animation: fade-in 0.6s ease 0.3s forwards;
+}
+
+.wallet-icon {
+  position: relative;
+  z-index: 2;
+  width: 72px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #00d4aa 0%, #ff3366 100%);
+  border-radius: 18px;
+  box-shadow: 0 12px 40px rgba(0, 212, 170, 0.3);
+  opacity: 0;
+  animation: hub-float 4s ease-in-out infinite;
+}
+
+.wallet-graphic--animated .wallet-icon {
+  animation: fade-in 0.6s ease forwards, hub-float 4s ease-in-out 0.6s infinite;
+}
+
+@keyframes fade-in {
+  to {
+    opacity: 1;
+  }
+}
+
+.wallet-icon svg {
+  width: 40px;
+  height: 40px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .features-showcase {
+    padding: 60px 24px 80px;
+    gap: 80px;
+  }
+
+  .feature-block,
+  .feature-block--reversed {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .feature-block--reversed .feature-block-text,
+  .feature-block--reversed .feature-block-graphic {
+    order: unset;
+  }
+
+  .feature-block-text,
+  .feature-block--reversed .feature-block-text {
+    transform: translateY(30px);
+    text-align: center;
+  }
+
+  .feature-block-graphic,
+  .feature-block--reversed .feature-block-graphic {
+    transform: translateY(30px);
+  }
+
+  .feature-block--visible .feature-block-text,
+  .feature-block--visible .feature-block-graphic {
+    transform: translateY(0);
+  }
+
+  .feature-block-desc {
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
